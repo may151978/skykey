@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyKey Apparel | Everyday Essentials &amp; Modern Wardrobe</title>
+  <meta name="description" content="Shop SkyKey Apparel for men's, women's, and outerwear essentials. Transparent pricing, flat-rate &amp; free shipping over $75, 30-day returns, and SSL-encrypted checkout." />
+  <style>
+    :root {
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --bg: #ffffff;
+      --bg-alt: #f8fafc;
+      --border: #e2e8f0;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --accent-soft: #e0f2fe;
+      --success: #15803d;
+      --danger: #b91c1c;
+      --radius: 12px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.55; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Policy & Shipping Bar (Google Merchant Center clarity) */
+    .top-bar {
+      background: var(--ink);
+      color: #f8fafc;
+      font-size: 0.82rem;
+      padding: 8px 16px;
+      text-align: center;
+    }
+    .top-bar a { color: #7dd3fc; text-decoration: underline; margin-left: 6px; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      gap: 16px;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.3rem;
+      letter-spacing: -0.02em;
+    }
+    .logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .header-tools { display: flex; align-items: center; gap: 10px; }
+    .search-input {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.88rem;
+      width: 190px;
+      background: var(--bg-alt);
+    }
+    .search-input:focus { outline: none; border-color: var(--accent); background: #fff; }
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cart-count {
+      background: var(--accent);
+      color: #fff;
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 0.78rem;
+    }
+    .menu-toggle {
+      display: none;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 58%, #f8fafc 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 52px 0;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .hero h1 { font-size: 2.45rem; line-height: 1.15; letter-spacing: -0.025em; margin-bottom: 14px; }
+    .hero p { color: var(--ink-soft); font-size: 1.04rem; margin-bottom: 22px; max-width: 560px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 20px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--ink); color: #fff; }
+    .btn-primary:hover { background: #1e293b; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: var(--accent-dark); }
+    .btn-outline { background: #fff; color: var(--ink); border-color: var(--border); }
+    .btn-outline:hover { background: var(--bg-alt); }
+    .btn-sm { padding: 8px 13px; font-size: 0.84rem; }
+    .btn:disabled {
+      background: #e2e8f0;
+      color: #94a3b8;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .trust-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .trust-card h2 { font-size: 1.08rem; margin-bottom: 12px; }
+    .trust-list { list-style: none; display: grid; gap: 10px; font-size: 0.9rem; color: var(--ink-soft); }
+    .trust-list li { display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .trust-list li:last-child { border-bottom: none; padding-bottom: 0; }
+
+    /* Catalog Toolbar & Grid */
+    .section { padding: 54px 0; }
+    .section-alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .catalog-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .sort-select {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.86rem;
+      background: #fff;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .product-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease;
+    }
+    .product-card:hover { transform: translateY(-3px); }
+    .product-media {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+      position: relative;
+      padding: 18px;
+    }
+    .stock-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: var(--success);
+    }
+    .stock-badge.out { background: #fee2e2; color: var(--danger); }
+    .product-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .product-meta { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
+    .product-title { font-size: 1rem; font-weight: 700; color: var(--ink); }
+    .product-desc { font-size: 0.85rem; color: var(--ink-soft); }
+    .price-row { display: flex; align-items: baseline; gap: 8px; margin-top: auto; }
+    .price-now { font-size: 1.1rem; font-weight: 800; }
+    .price-was { font-size: 0.85rem; color: var(--muted); text-decoration: line-through; }
+    .variant-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .size-pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .size-pill.selected { border-color: var(--ink); background: var(--ink); color: #fff; }
+    .card-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+
+    /* Policies & Customer Service Grid (Google Ads & Merchant Center Required Disclosures) */
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .policy-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .policy-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .policy-card p, .policy-card li { font-size: 0.88rem; color: var(--ink-soft); }
+    .policy-card ul { padding-left: 18px; display: grid; gap: 6px; }
+
+    /* Contact & Order Lookup */
+    .support-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .panel h3 { font-size: 1.15rem; margin-bottom: 10px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 4px; }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+    }
+    .notice-ok { font-size: 0.86rem; color: var(--success); font-weight: 600; margin-top: 8px; display: none; }
+
+    /* Drawers & Modals */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 950;
+      display: none;
+    }
+    .backdrop.open { display: block; }
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      z-index: 960;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+      box-shadow: -10px 0 30px rgba(15, 23, 42, 0.15);
+    }
+    .cart-drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-body { padding: 18px 20px; overflow-y: auto; flex: 1; display: grid; gap: 14px; align-content: start; }
+    .cart-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .qty-box { display: inline-flex; align-items: center; gap: 6px; }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--border);
+      background: var(--bg-alt);
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .drawer-foot {
+      padding: 18px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-alt);
+    }
+    .summary-line { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 6px; }
+    .summary-total { display: flex; justify-content: space-between; font-size: 1.05rem; font-weight: 800; border-top: 1px solid var(--border); padding-top: 8px; margin-top: 8px; }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: calc(100% - 32px);
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      z-index: 970;
+      display: none;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+    .modal.open { display: block; }
+
+    /* Cookie Consent Banner */
+    .cookie-bar {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      z-index: 900;
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--ink);
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.28);
+      font-size: 0.85rem;
+    }
+    .cookie-bar.hidden { display: none; }
+
+    /* Footer */
+    .site-footer {
+      background: var(--ink);
+      color: #cbd5e1;
+      padding: 48px 0 28px;
+      font-size: 0.88rem;
+    }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px; margin-bottom: 28px; }
+    .site-footer h4 { color: #fff; font-size: 0.96rem; margin-bottom: 10px; }
+    .site-footer ul { list-style: none; display: grid; gap: 7px; }
+    .site-footer a:hover { color: #7dd3fc; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 980px) {
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-grid, .policy-grid, .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 680px) {
+      .product-grid, .hero-grid, .policy-grid, .support-grid, .footer-grid { grid-template-columns: 1fr; }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: inline-flex; }
+      .search-input { width: 135px; }
+      .hero h1 { font-size: 1.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Policy & Shipping Disclosure Bar -->
+  <div class="top-bar">
+    Free U.S. Standard Shipping on Orders $75+ ($6.95 Flat Rate Under $75) &bull; 30-Day Hassle-Free Returns
+    <a href="#policies">View Shipping &amp; Return Policy</a>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo">
+        <span class="logo-badge" aria-hidden="true">SK</span>
+        <span>SkyKey</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main Navigation">
+        <a href="#catalog">Shop All</a>
+        <a href="#policies">Shipping &amp; Returns</a>
+        <a href="#size-guide">Size Guide</a>
+        <a href="#policies">Privacy &amp; Terms</a>
+        <a href="#contact">Contact Us</a>
+      </nav>
+
+      <div class="header-tools">
+        <input type="search" id="searchInput" class="search-input" placeholder="Search apparel..." aria-label="Search products" />
+        <button type="button" class="cart-btn" id="openCartBtn" aria-label="Open shopping cart">
+          Cart <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">SkyKey Apparel &bull; All Items In-Stock &amp; Ready to Ship</span>
+        <h1>Everyday Clothing Built for Comfort, Fit, and Transparency</h1>
+        <p>Explore organic cotton tees, tailored outerwear, and breathable activewear. Every listing displays exact fabric composition, total upfront pricing, live inventory status, and clear return terms.</p>
+        <div class="hero-actions">
+          <a href="#catalog" class="btn btn-primary">Shop Collection</a>
+          <a href="#policies" class="btn btn-outline">Shipping &amp; Return Policies</a>
+        </div>
+      </div>
+
+      <aside class="trust-card" aria-label="Store Policies Summary">
+        <h2>SkyKey Store Standards</h2>
+        <ul class="trust-list">
+          <li><span>Standard U.S. Shipping (3&ndash;5 Business Days)</span><strong>$6.95 / Free $75+</strong></li>
+          <li><span>Returns &amp; Exchanges Window</span><strong>30 Days</strong></li>
+          <li><span>Checkout Security</span><strong>256-Bit SSL Encrypted</strong></li>
+          <li><span>Accepted Payments</span><strong>Visa, MC, Amex, PayPal</strong></li>
+          <li><span>Customer Support</span><strong>support@skykeyapparel.com</strong></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Product Catalog -->
+  <section class="section" id="catalog">
+    <div class="container">
+      <div class="catalog-bar">
+        <div class="filter-tabs" role="tablist" aria-label="Category Filter">
+          <button type="button" class="tab-btn active" data-cat="All">All Apparel</button>
+          <button type="button" class="tab-btn" data-cat="Women">Women</button>
+          <button type="button" class="tab-btn" data-cat="Men">Men</button>
+          <button type="button" class="tab-btn" data-cat="Outerwear">Outerwear</button>
+          <button type="button" class="tab-btn" data-cat="Accessories">Accessories</button>
+        </div>
+
+        <div>
+          <label for="sortSelect" style="font-size:0.84rem;font-weight:600;margin-right:6px;">Sort:</label>
+          <select id="sortSelect" class="sort-select">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- Size Guide -->
+  <section class="section section-alt" id="size-guide">
+    <div class="container">
+      <h2 style="font-size:1.65rem;margin-bottom:8px;">Standard Apparel Size Guide (Inches)</h2>
+      <p style="color:var(--ink-soft);margin-bottom:18px;font-size:0.94rem;">All SkyKey garments are pre-washed to minimize shrinkage. Choose your regular U.S. size for a standard fit.</p>
+      <div style="overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:12px;">
+        <table style="width:100%;border-collapse:collapse;text-align:left;font-size:0.9rem;">
+          <thead>
+            <tr style="background:var(--bg-alt);border-bottom:1px solid var(--border);">
+              <th style="padding:12px 16px;">Size</th>
+              <th style="padding:12px 16px;">Chest / Bust</th>
+              <th style="padding:12px 16px;">Waist</th>
+              <th style="padding:12px 16px;">Hip</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--border);"><td style="padding:11px 16px;font-weight:700;">XS</td><td style="padding:11px 16px;">33&ndash;35"</td><td style="padding:11px 16px;">26&ndash;28"</td><td style="padding:11px 16px;">35&ndash;37"</td></tr>
+            <tr style="border-bottom:1px solid var(--border);"><td style="padding:11px 16px;font-weight:700;">S</td><td style="padding:11px 16px;">36&ndash;38"</td><td style="padding:11px 16px;">29&ndash;31"</td><td style="padding:11px 16px;">38&ndash;40"</td></tr>
+            <tr style="border-bottom:1px solid var(--border);"><td style="padding:11px 16px;font-weight:700;">M</td><td style="padding:11px 16px;">39&ndash;41"</td><td style="padding:11px 16px;">32&ndash;34"</td><td style="padding:11px 16px;">41&ndash;43"</td></tr>
+            <tr style="border-bottom:1px solid var(--border);"><td style="padding:11px 16px;font-weight:700;">L</td><td style="padding:11px 16px;">42&ndash;44"</td><td style="padding:11px 16px;">35&ndash;37"</td><td style="padding:11px 16px;">44&ndash;46"</td></tr>
+            <tr><td style="padding:11px 16px;font-weight:700;">XL</td><td style="padding:11px 16px;">45&ndash;48"</td><td style="padding:11px 16px;">38&ndash;41"</td><td style="padding:11px 16px;">47&ndash;50"</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Policies Section (Google Shopping & Ads Transparency Standards) -->
+  <section class="section" id="policies">
+    <div class="container">
+      <h2 style="font-size:1.65rem;margin-bottom:8px;">Store Policies &amp; Customer Disclosures</h2>
+      <p style="color:var(--ink-soft);margin-bottom:24px;font-size:0.94rem;">Full billing, shipping, return, and privacy disclosures are published clearly prior to checkout.</p>
+
+      <div class="policy-grid">
+        <div class="policy-card">
+          <h3>Shipping &amp; Delivery Policy</h3>
+          <ul>
+            <li><strong>Processing Time:</strong> Orders ship within 1&ndash;2 business days (Mon&ndash;Fri).</li>
+            <li><strong>Standard U.S. Delivery:</strong> $6.95 flat rate, or <strong>FREE</strong> on orders of $75.00 or more (3&ndash;5 business days).</li>
+            <li><strong>Expedited U.S. Delivery:</strong> $14.95 flat rate (2 business days).</li>
+            <li><strong>Tracking:</strong> Automated tracking numbers are emailed immediately upon carrier pickup.</li>
+          </ul>
+        </div>
+
+        <div class="policy-card">
+          <h3>Return &amp; Refund Policy</h3>
+          <ul>
+            <li><strong>30-Day Window:</strong> Unworn, unwashed items with original tags may be returned within 30 days of delivery.</li>
+            <li><strong>Defective or Wrong Items:</strong> Return shipping is 100% free for damaged or incorrect items.</li>
+            <li><strong>Standard Returns:</strong> Prepaid return label available ($5.95 deducted from refund, or free for size exchanges).</li>
+            <li><strong>Refund Timing:</strong> Processed to original payment method within 3&ndash;5 business days of warehouse receipt.</li>
+          </ul>
+        </div>
+
+        <div class="policy-card">
+          <h3>Privacy, Billing &amp; Terms</h3>
+          <ul>
+            <li><strong>Upfront Pricing:</strong> Product prices, shipping fees, and estimated tax are itemized before payment submission. No hidden subscriptions.</li>
+            <li><strong>Data Protection:</strong> Payment details are encrypted via PCI-DSS compliant processors and never stored on our servers.</li>
+            <li><strong>Privacy Rights:</strong> We do not sell personal data. Request data access or deletion anytime via email or phone.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Customer Support -->
+  <section class="section section-alt" id="contact">
+    <div class="container">
+      <h2 style="font-size:1.65rem;margin-bottom:8px;">Contact SkyKey Customer Care</h2>
+      <p style="color:var(--ink-soft);margin-bottom:24px;font-size:0.94rem;">Reach our verified business support team with questions about sizing, orders, or returns.</p>
+
+      <div class="support-grid">
+        <div class="panel">
+          <h3>Business &amp; Support Details</h3>
+          <p style="font-size:0.92rem;color:var(--ink-soft);margin-bottom:12px;"><strong>Company:</strong> SkyKey Apparel LLC</p>
+          <p style="font-size:0.92rem;color:var(--ink-soft);margin-bottom:12px;"><strong>Mailing Address:</strong> 450 Fashion Ave, Suite 402, New York, NY 10018, United States</p>
+          <p style="font-size:0.92rem;color:var(--ink-soft);margin-bottom:12px;"><strong>Customer Support Phone:</strong> <a href="tel:+18005550199" style="color:var(--accent-dark);font-weight:700;">1-800-555-0199</a> (Mon&ndash;Fri, 9:00 AM &ndash; 6:00 PM EST)</p>
+          <p style="font-size:0.92rem;color:var(--ink-soft);margin-bottom:12px;"><strong>Email:</strong> <a href="mailto:support@skykeyapparel.com" style="color:var(--accent-dark);font-weight:700;">support@skykeyapparel.com</a></p>
+          <p style="font-size:0.86rem;color:var(--muted);">Average email response time: under 4 business hours.</p>
+        </div>
+
+        <div class="panel">
+          <h3>Send Us a Message</h3>
+          <form id="contactForm">
+            <div class="field">
+              <label for="cName">Full Name</label>
+              <input type="text" id="cName" required placeholder="Alex Morgan" />
+            </div>
+            <div class="field">
+              <label for="cEmail">Email Address</label>
+              <input type="email" id="cEmail" required placeholder="alex@example.com" />
+            </div>
+            <div class="field">
+              <label for="cMsg">Message</label>
+              <textarea id="cMsg" rows="3" required placeholder="Ask about sizing, shipping, or an order..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <div class="notice-ok" id="contactNotice">Thank you! Your message has been received by SkyKey Customer Care.</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>SkyKey Apparel</h4>
+          <p>Modern everyday clothing crafted with transparent pricing, verified materials, and dependable customer service.</p>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#catalog" data-footer-cat="Women">Women's Apparel</a></li>
+            <li><a href="#catalog" data-footer-cat="Men">Men's Apparel</a></li>
+            <li><a href="#catalog" data-footer-cat="Outerwear">Outerwear</a></li>
+            <li><a href="#catalog" data-footer-cat="Accessories">Accessories</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Policies</h4>
+          <ul>
+            <li><a href="#policies">Shipping Policy</a></li>
+            <li><a href="#policies">Return &amp; Refund Policy</a></li>
+            <li><a href="#policies">Privacy Policy</a></li>
+            <li><a href="#policies">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li>450 Fashion Ave, Suite 402, NY 10018</li>
+            <li><a href="tel:+18005550199">1-800-555-0199</a></li>
+            <li><a href="mailto:support@skykeyapparel.com">support@skykeyapparel.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="yearNow"></span> SkyKey Apparel LLC. All rights reserved.</span>
+        <span>SSL Secure Checkout &bull; Visa &bull; Mastercard &bull; Amex &bull; PayPal</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Slide-over Cart Drawer -->
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart">
+    <div class="drawer-head">
+      <strong>Your Shopping Bag</strong>
+      <button type="button" class="btn btn-outline btn-sm" id="closeCartBtn" aria-label="Close cart">Close</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div class="summary-line"><span>Subtotal</span><span id="subTotal">$0.00</span></div>
+      <div class="summary-line"><span>Standard Shipping (<span id="shipNote">Free at $75+</span>)</span><span id="shipCost">$0.00</span></div>
+      <div class="summary-line"><span>Estimated Tax (7%)</span><span id="taxCost">$0.00</span></div>
+      <div class="summary-total"><span>Total</span><span id="grandTotal">$0.00</span></div>
+      <button type="button" class="btn btn-accent" id="openCheckoutBtn" style="width:100%;margin-top:12px;">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Quick View & Checkout Modal -->
+  <div class="modal" id="modalBox" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <h3 id="modalTitle" style="font-size:1.2rem;">Details</h3>
+      <button type="button" class="btn btn-outline btn-sm" id="closeModalBtn">Close</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+
+  <!-- Cookie Consent Notice -->
+  <div class="cookie-bar" id="cookieBar" role="region" aria-label="Cookie Consent">
+    <span>SkyKey uses essential cookies for cart functionality and optional analytics cookies to improve your shopping experience. See our <a href="#policies" style="text-decoration:underline;color:#7dd3fc;">Privacy Policy</a>.</span>
+    <div style="display:flex;gap:8px;">
+      <button type="button" class="btn btn-outline btn-sm" id="cookieEssential">Essential Only</button>
+      <button type="button" class="btn btn-accent btn-sm" id="cookieAccept">Accept All</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+      // Product Catalog (clean product visuals, clear stock status, transparent pricing)
+      var PRODUCTS = [
+        {
+          id: 'sk-101',
+          sku: 'SK-TEE-01',
+          name: 'SkyKey Organic Crewneck Tee',
+          category: 'Men',
+          price: 28.00,
+          compareAt: 34.00,
+          inStock: true,
+          color: '#0f172a',
+          material: '100% Organic Ring-Spun Cotton (180 GSM)',
+          desc: 'Breathable everyday heavyweight tee with reinforced collar stitching.',
+          sizes: ['S', 'M', 'L', 'XL']
+        },
+        {
+          id: 'sk-102',
+          sku: 'SK-JKT-02',
+          name: 'SkyKey Meridian Utility Jacket',
+          category: 'Outerwear',
+          price: 88.00,
+          compareAt: null,
+          inStock: true,
+          color: '#0369a1',
+          material: 'Water-Resistant Recycled Nylon Shell',
+          desc: 'Lightweight windproof commuter jacket with zippered storm pockets.',
+          sizes: ['XS', 'S', 'M', 'L', 'XL']
+        },
+        {
+          id: 'sk-103',
+          sku: 'SK-DRS-03',
+          name: 'SkyKey Linen-Blend Midi Dress',
+          category: 'Women',
+          price: 64.00,
+          compareAt: 78.00,
+          inStock: true,
+          color: '#be185d',
+          material: '55% European Flax Linen, 45% Organic Cotton',
+          desc: 'Tailored A-line silhouette with side-seam pockets and breathable weave.',
+          sizes: ['XS', 'S', 'M', 'L']
+        },
+        {
+          id: 'sk-104',
+          sku: 'SK-HOD-04',
+          name: 'SkyKey Cloud-Fleece Pullover Hoodie',
+          category: 'Men',
+          price: 58.00,
+          compareAt: null,
+          inStock: true,
+          color: '#334155',
+          material: '80% Cotton, 20% Recycled Polyester Fleece',
+          desc: 'Brushed interior fleece sweatshirt with double-lined hood.',
+          sizes: ['S', 'M', 'L', 'XL']
+        },
+        {
+          id: 'sk-105',
+          sku: 'SK-CRD-05',
+          name: 'SkyKey Merino Relaxed Cardigan',
+          category: 'Women',
+          price: 76.00,
+          compareAt: null,
+          inStock: true,
+          color: '#b45309',
+          material: '100% Extra-Fine Merino Wool',
+          desc: 'Soft mid-weight button cardigan suitable for year-round layering.',
+          sizes: ['XS', 'S', 'M', 'L']
+        },
+        {
+          id: 'sk-106',
+          sku: 'SK-PRK-06',
+          name: 'SkyKey Alpine Insulated Parka',
+          category: 'Outerwear',
+          price: 124.00,
+          compareAt: 148.00,
+          inStock: true,
+          color: '#1e293b',
+          material: 'Recycled Ripstop Outer &amp; Thermal Fill',
+          desc: 'Cold-weather insulated parka rated to 15°F with storm cuffs.',
+          sizes: ['S', 'M', 'L', 'XL']
+        },
+        {
+          id: 'sk-107',
+          sku: 'SK-TOT-07',
+          name: 'SkyKey Heavy Canvas Everyday Tote',
+          category: 'Accessories',
+          price: 32.00,
+          compareAt: null,
+          inStock: true,
+          color: '#0f766e',
+          material: '16 oz Unbleached Cotton Canvas',
+          desc: 'Structured carryall with interior laptop sleeve and key clasp.',
+          sizes: ['One Size']
+        },
+        {
+          id: 'sk-108',
+          sku: 'SK-PNT-08',
+          name: 'SkyKey Tapered Chino Trousers',
+          category: 'Men',
+          price: 54.00,
+          compareAt: null,
+          inStock: false,
+          color: '#475569',
+          material: '98% Organic Cotton Twill, 2% Elastane',
+          desc: 'Stretch twill chino with clean tailored taper. Restocking next week.',
+          sizes: ['S', 'M', 'L']
+        }
+      ];
+
+      var state = {
+        category: 'All',
+        search: '',
+        sort: 'featured',
+        selectedSizes: {},
+        cart: []
+      };
+
+      try {
+        var savedCart = JSON.parse(localStorage.getItem('skykey_cart') || '[]');
+        if (Array.isArray(savedCart)) state.cart = savedCart;
+      } catch (e) {}
+
+      PRODUCTS.forEach(function (p) {
+        state.selectedSizes[p.id] = p.sizes[0];
+      });
+
+      function saveCart() {
+        try { localStorage.setItem('skykey_cart', JSON.stringify(state.cart)); } catch (e) {}
+      }
+
+      function renderShirtSvg(color, label) {
+        return '<svg viewBox="0 0 180 180" width="145" height="145" role="img" aria-label="' + label + '">' +
+          '<rect x="14" y="14" width="152" height="152" rx="18" fill="#ffffff" stroke="#e2e8f0"/>' +
+          '<path d="M62 44 L40 62 L52 76 L64 66 L64 134 L116 134 L116 66 L128 76 L140 62 L118 44 L102 52 C95 57 85 57 78 52 Z" fill="' + color + '"/>' +
+          '<text x="90" y="98" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="sans-serif">SKYKEY</text>' +
+          '</svg>';
+      }
+
+      function renderProducts() {
+        var grid = document.getElementById('productGrid');
+        var list = PRODUCTS.filter(function (p) {
+          var matchCat = state.category === 'All' || p.category === state.category;
+          var q = state.search.trim().toLowerCase();
+          var matchQ = !q || p.name.toLowerCase().indexOf(q) !== -1 || p.desc.toLowerCase().indexOf(q) !== -1 || p.category.toLowerCase().indexOf(q) !== -1;
+          return matchCat && matchQ;
+        });
+
+        if (state.sort === 'price-asc') list.sort(function (a, b) { return a.price - b.price; });
+        if (state.sort === 'price-desc') list.sort(function (a, b) { return b.price - a.price; });
+
+        if (!list.length) {
+          grid.innerHTML = '<p style="grid-column:1/-1;color:var(--muted);">No items matched your filter. Try clearing your search.</p>';
+          return;
+        }
+
+        grid.innerHTML = list.map(function (p) {
+          var selSize = state.selectedSizes[p.id];
+          var sizesHtml = p.sizes.map(function (sz) {
+            return '<button type="button" class="size-pill' + (sz === selSize ? ' selected' : '') + '" data-size-pid="' + p.id + '" data-size="' + sz + '">' + sz + '</button>';
+          }).join('');
+
+          return '<article class="product-card">' +
+            '<div class="product-media">' +
+              '<span class="stock-badge' + (p.inStock ? '' : ' out') + '">' + (p.inStock ? 'In Stock' : 'Out of Stock') + '</span>' +
+              renderShirtSvg(p.color, p.name) +
+            '</div>' +
+            '<div class="product-body">' +
+              '<span class="product-meta">' + p.category + ' &bull; ' + p.sku + '</span>' +
+              '<h3 class="product-title">' + p.name + '</h3>' +
+              '<p class="product-desc">' + p.desc + '</p>' +
+              '<div class="variant-row" aria-label="Select Size">' + sizesHtml + '</div>' +
+              '<div class="price-row">' +
+                '<span class="price-now">$' + p.price.toFixed(2) + '</span>' +
+                (p.compareAt ? '<span class="price-was">$' + p.compareAt.toFixed(2) + '</span>' : '') +
+              '</div>' +
+              '<div class="card-btns">' +
+                '<button type="button" class="btn btn-outline btn-sm" data-view-id="' + p.id + '">Details</button>' +
+                '<button type="button" class="btn btn-primary btn-sm" data-add-id="' + p.id + '"' + (p.inStock ? '' : ' disabled') + '>' + (p.inStock ? 'Add to Bag' : 'Sold Out') + '</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }
+
+      function addToCart(pid) {
+        var prod = PRODUCTS.find(function (x) { return x.id === pid; });
+        if (!prod || !prod.inStock) return;
+        var size = state.selectedSizes[pid] || prod.sizes[0];
+        var existing = state.cart.find(function (c) { return c.id === pid && c.size === size; });
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          state.cart.push({ id: prod.id, name: prod.name, price: prod.price, size: size, qty: 1 });
+        }
+        saveCart();
+        updateCartUI();
+        openCart();
+      }
+
+      function updateCartUI() {
+        var totalQty = state.cart.reduce(function (s, item) { return s + item.qty; }, 0);
+        document.getElementById('cartCount').textContent = totalQty;
+
+        var itemsBox = document.getElementById('cartItems');
+        if (!state.cart.length) {
+          itemsBox.innerHTML = '<p style="color:var(--muted);">Your shopping bag is currently empty.</p>';
+        } else {
+          itemsBox.innerHTML = state.cart.map(function (item, idx) {
+            return '<div class="cart-item">' +
+              '<div>' +
+                '<strong style="font-size:0.92rem;display:block;">' + item.name + '</strong>' +
+                '<span style="font-size:0.8rem;color:var(--muted);">Size: ' + item.size + ' &bull; $' + item.price.toFixed(2) + '</span>' +
+              '</div>' +
+              '<div class="qty-box">' +
+                '<button type="button" class="qty-btn" data-qty-idx="' + idx + '" data-delta="-1" aria-label="Decrease quantity">-</button>' +
+                '<span style="font-size:0.88rem;font-weight:700;min-width:18px;text-align:center;">' + item.qty + '</span>' +
+                '<button type="button" class="qty-btn" data-qty-idx="' + idx + '" data-delta="1" aria-label="Increase quantity">+</button>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        }
+
+        var sub = state.cart.reduce(function (s, item) { return s + item.price * item.qty; }, 0);
+        var ship = sub === 0 ? 0 : (sub >= 75 ? 0 : 6.95);
+        var tax = sub * 0.07;
+        var grand = sub + ship + tax;
+
+        document.getElementById('subTotal').textContent = '$' + sub.toFixed(2);
+        document.getElementById('shipCost').textContent = ship === 0 && sub > 0 ? 'FREE' : '$' + ship.toFixed(2);
+        document.getElementById('shipNote').textContent = sub >= 75 ? 'Unlocked!' : 'Free at $75+';
+        document.getElementById('taxCost').textContent = '$' + tax.toFixed(2);
+        document.getElementById('grandTotal').textContent = '$' + grand.toFixed(2);
+        document.getElementById('openCheckoutBtn').disabled = state.cart.length === 0;
+      }
+
+      var backdrop = document.getElementById('backdrop');
+      var cartDrawer = document.getElementById('cartDrawer');
+      var modalBox = document.getElementById('modalBox');
+
+      function openCart() {
+        modalBox.classList.remove('open');
+        backdrop.classList.add('open');
+        cartDrawer.classList.add('open');
+      }
+      function closeAllOverlays() {
+        backdrop.classList.remove('open');
+        cartDrawer.classList.remove('open');
+        modalBox.classList.remove('open');
+      }
+
+      function openProductModal(pid) {
+        var p = PRODUCTS.find(function (x) { return x.id === pid; });
+        if (!p) return;
+        document.getElementById('modalTitle').textContent = p.name;
+        document.getElementById('modalBody').innerHTML =
+          '<div style="display:grid;gap:12px;">' +
+            '<div style="background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center;">' + renderShirtSvg(p.color, p.name) + '</div>' +
+            '<p style="font-size:0.92rem;color:var(--ink-soft);">' + p.desc + '</p>' +
+            '<p style="font-size:0.88rem;"><strong>Fabric &amp; Care:</strong> ' + p.material + '. Machine wash cold, tumble dry low.</p>' +
+            '<p style="font-size:0.88rem;"><strong>SKU:</strong> ' + p.sku + ' &bull; <strong>Availability:</strong> ' + (p.inStock ? 'In Stock (Ships in 1-2 business days)' : 'Currently Out of Stock') + '</p>' +
+            '<p style="font-size:1.15rem;font-weight:800;">$' + p.price.toFixed(2) + '</p>' +
+            '<button type="button" class="btn btn-primary" data-add-id="' + p.id + '"' + (p.inStock ? '' : ' disabled') + '>' + (p.inStock ? 'Add Size ' + state.selectedSizes[p.id] + ' to Bag' : 'Out of Stock') + '</button>' +
+          '</div>';
+        cartDrawer.classList.remove('open');
+        backdrop.classList.add('open');
+        modalBox.classList.add('open');
+      }
+
+      function openCheckoutModal() {
+        var grand = document.getElementById('grandTotal').textContent;
+        document.getElementById('modalTitle').textContent = 'Secure SSL Checkout';
+        document.getElementById('modalBody').innerHTML =
+          '<form id="checkoutForm" style="display:grid;gap:12px;">' +
+            '<p style="font-size:0.86rem;color:var(--ink-soft);">Order Total (including shipping &amp; tax): <strong>' + grand + '</strong>. No recurring charges.</p>' +
+            '<div class="field"><label for="chkName">Full Shipping Name</label><input type="text" id="chkName" required placeholder="Jordan Taylor" /></div>' +
+            '<div class="field"><label for="chkEmail">Receipt &amp; Tracking Email</label><input type="email" id="chkEmail" required placeholder="jordan@example.com" /></div>' +
+            '<div class="field"><label for="chkAddr">Street Address, City, State, ZIP</label><input type="text" id="chkAddr" required placeholder="123 Main St, New York, NY 10001" /></div>' +
+            '<div class="field"><label for="chkPay">Payment Method</label><select id="chkPay"><option>Credit / Debit Card (SSL Encrypted)</option><option>PayPal Express</option></select></div>' +
+            '<p style="font-size:0.8rem;color:var(--muted);">By placing your order, you agree to SkyKey\'s 30-Day Return Policy and Terms of Service.</p>' +
+            '<button type="submit" class="btn btn-accent">Place Order (' + grand + ')</button>' +
+          '</form>';
+        cartDrawer.classList.remove('open');
+        backdrop.classList.add('open');
+        modalBox.classList.add('open');
+
+        document.getElementById('checkoutForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var orderNum = 'SK-' + Math.floor(100000 + Math.random() * 900000);
+          state.cart = [];
+          saveCart();
+          updateCartUI();
+          document.getElementById('modalTitle').textContent = 'Order Confirmed';
+          document.getElementById('modalBody').innerHTML =
+            '<p style="margin-bottom:10px;">Thank you for shopping with <strong>SkyKey Apparel</strong>!</p>' +
+            '<p style="font-size:0.92rem;color:var(--ink-soft);margin-bottom:14px;">Confirmation Number: <strong>' + orderNum + '</strong>. Tracking details will be emailed once your package ships.</p>' +
+            '<button type="button" class="btn btn-primary" id="doneOrderBtn">Continue Shopping</button>';
+          document.getElementById('doneOrderBtn').addEventListener('click', closeAllOverlays);
+        });
+      }
+
+      // Event Delegation
+      document.addEventListener('click', function (e) {
+        var sizeBtn = e.target.closest('[data-size-pid]');
+        if (sizeBtn) {
+          state.selectedSizes[sizeBtn.getAttribute('data-size-pid')] = sizeBtn.getAttribute('data-size');
+          renderProducts();
+          return;
+        }
+        var addBtn = e.target.closest('[data-add-id]');
+        if (addBtn) {
+          addToCart(addBtn.getAttribute('data-add-id'));
+          return;
+        }
+        var viewBtn = e.target.closest('[data-view-id]');
+        if (viewBtn) {
+          openProductModal(viewBtn.getAttribute('data-view-id'));
+          return;
+        }
+        var qtyBtn = e.target.closest('[data-qty-idx]');
+        if (qtyBtn) {
+          var idx = parseInt(qtyBtn.getAttribute('data-qty-idx'), 10);
+          var delta = parseInt(qtyBtn.getAttribute('data-delta'), 10);
+          if (state.cart[idx]) {
+            state.cart[idx].qty += delta;
+            if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+            saveCart();
+            updateCartUI();
+          }
+          return;
+        }
+        var catTab = e.target.closest('[data-cat]');
+        if (catTab) {
+          state.category = catTab.getAttribute('data-cat');
+          document.querySelectorAll('[data-cat]').forEach(function (b) { b.classList.remove('active'); });
+          catTab.classList.add('active');
+          renderProducts();
+          return;
+        }
+        var footerCat = e.target.closest('[data-footer-cat]');
+        if (footerCat) {
+          state.category = footerCat.getAttribute('data-footer-cat');
+          document.querySelectorAll('[data-cat]').forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-cat') === state.category);
+          });
+          renderProducts();
+        }
+      });
+
+      document.getElementById('searchInput').addEventListener('input', function (e) {
+        state.search = e.target.value;
+        renderProducts();
+      });
+      document.getElementById('sortSelect').addEventListener('change', function (e) {
+        state.sort = e.target.value;
+        renderProducts();
+      });
+
+      document.getElementById('openCartBtn').addEventListener('click', openCart);
+      document.getElementById('closeCartBtn').addEventListener('click', closeAllOverlays);
+      document.getElementById('closeModalBtn').addEventListener('click', closeAllOverlays);
+      backdrop.addEventListener('click', closeAllOverlays);
+      document.getElementById('openCheckoutBtn').addEventListener('click', openCheckoutModal);
+
+      document.getElementById('menuToggle').addEventListener('click', function () {
+        document.getElementById('navLinks').classList.toggle('open');
+      });
+
+      document.getElementById('contactForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('contactNotice').style.display = 'block';
+        e.target.reset();
+      });
+
+      // Cookie Banner
+      var cookieBar = document.getElementById('cookieBar');
+      try {
+        if (localStorage.getItem('skykey_cookie_pref')) cookieBar.classList.add('hidden');
+      } catch (e) {}
+      ['cookieEssential', 'cookieAccept'].forEach(function (id) {
+        document.getElementById(id).addEventListener('click', function () {
+          try { localStorage.setItem('skykey_cookie_pref', id); } catch (e) {}
+          cookieBar.classList.add('hidden');
+        });
+      });
+
+      renderProducts();
+      updateCartUI();
+    })();
+  </script>
+</body>
+</html>
